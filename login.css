@@ -1,0 +1,47 @@
+body{
+    background-image: url('one.jpg');
+    background-size:cover;
+}
+h1{
+    text-align:center;
+    font-size:70px;
+    color:yellow;
+}
+.one{
+    background-color:black;
+    color:white;
+    width:470px;
+    height:250px;
+    border-radius:15%;
+    text-align:center;
+    margin-left:450px;
+    margin-top:50px;
+}
+.two{   
+    text-align:center;
+    padding:35px;
+}
+.two input{
+    padding:10px;
+    margin:10px;
+    width:300px;
+    text-align:center;
+    font-size:medium;
+}
+.two input:focus{
+    outline:none;
+}
+.two button{
+    margin:20px;
+    font-size:20px;
+    cursor:pointer;
+    background-color:red;
+    color:white;
+    padding:10px;
+}
+.two p{
+    margin-top: -5px;
+}
+.three button{
+    margin-top:-5px;
+}

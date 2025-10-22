@@ -1,0 +1,129 @@
+body{
+    background-image:url(one.jpg);
+    background-size:cover;
+}
+.one h1{
+    color:yellow;
+    font-size:40px;
+    display:inline-block;
+}
+.one input{
+    display:inline-block;
+    margin-left:300px;
+    width:400px;
+    font-size:20px;
+    padding:10px;
+}
+.one input:focus{
+    outline:none;
+}
+.ten{
+    color:yellow;
+    text-align:center;
+    font-size:20px;
+    margin-left:20px;
+}
+.two{
+    display:inline-block;
+    border-style:solid;
+    width:310px;
+    text-align:center;
+    padding:10px;
+    background-color:white;
+    border-color:white;
+    margin-left:100px;
+    margin-top:50px;
+}
+.three{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    text-align:center;
+    background-color:white;
+    margin-left:50px;
+    padding:10px;
+}
+.four{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    text-align:center;
+    padding:12px;
+    background-color:white;
+    margin-left:50px;
+}
+.four img{
+    height:140px;
+}
+.five{
+     display:inline-block;
+    border-style:solid;
+    border-color:white;
+    text-align:center;
+    padding:12px;
+    background-color:white;
+    margin-left:50px;
+}
+.five img{
+    height:140px;
+}
+.six{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    width:250px;
+    text-align:center;
+    background-color:white;
+    padding:10px;
+    margin-top:100px;
+    margin-left:30px;
+}
+.six img{
+    height:170px;
+}
+.seven{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    background-color:white;
+    text-align:center;
+    padding:10px;
+    margin-left:50px;
+}
+.eight{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    background-color:white;
+    text-align:center;
+    padding:10px;
+    margin-left:50px;
+}
+.eight img{
+    height:170px;
+    width:150px;
+}
+.nine{
+    display:inline-block;
+    border-style:solid;
+    border-color:white;
+    background-color:white;
+    text-align:center;
+    padding:10px;
+    margin-left:50px;
+}
+.nine img{
+    height:170px;
+}
+button{
+    background-color:red;
+    color:white;
+    border:none;
+    padding:10px;
+    font-size:15px;
+    border-radius:10px;
+}
+.product { 
+    display: inline-block; 
+    text-align: center; 
+}

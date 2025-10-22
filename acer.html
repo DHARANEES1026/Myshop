@@ -1,0 +1,103 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>Acer</title>
+        <link rel="stylesheet" href="acer.css">
+    </head>
+    <body>
+         <div class="one">
+           <h1>🛒Myshop</h1>
+        </div>
+        <div class="two">
+           <img src="images/Acer laptop.jpg" alt="no image">
+           <h1>Acer Aspire Lite</h1>
+           <p>Acer Aspire Lite, AMD Ryzen 7 7730U Processor, 16 GB RAM, 512 GB SSD, Full HD IPS, 
+            15.6"/39.62 cm, Windows 11 Home, MSO, Steel Gray, 1.59 kg, AL15-41, Thin and Light Laptop</p>
+            <h2>&#8377;80000</h2>
+            <h2 id="stockDisplay"></h2>
+            <button onclick="addToCart()">Add to cart</button>
+            <button onclick="buyNow()">Buy now</button>
+        </div>
+        <script>
+       // Ensure stock keys exist
+  function ensureStockKeys() {
+    let defaults = {
+      chair: 10,
+      oppo: 10,
+      vivo: 10,
+      samsung: 10,
+      fan: 10,
+      moto: 10,
+      hp:10,
+      acer:10 
+    };
+
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    for (let key in defaults) {
+      if (stock[key] === undefined) stock[key] = defaults[key];
+    }
+    localStorage.setItem("stock", JSON.stringify(stock));
+  }
+
+  // Initialize once
+  ensureStockKeys();
+
+  // ✅ Update stock display safely
+  function updateStockDisplay() {
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    let value = stock.acer !== undefined ? stock.acer : 0;
+    document.getElementById("stockDisplay").textContent = "Available stock: " + value;
+  }
+  updateStockDisplay();
+
+  // ✅ Add to cart
+  function addToCart() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.acer <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 15,
+      name: "acer",
+      price: 80000,
+      quantity: 1,
+      image: "images/Acer laptop.jpg"
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      alert("This product is already added to the cart!");
+    } else {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+  }
+
+  // ✅ Buy now
+  function buyNow() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.acer <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 15,
+      name: "acer",
+      price: 80000,
+      quantity: 1,
+      image:"images/Acer laptop.jpg"
+    };
+
+    localStorage.setItem("cart", JSON.stringify([product]));
+    window.location.href = "payment.html";
+  }
+</script>
+
+    </body>
+</html>

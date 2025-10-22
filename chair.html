@@ -1,0 +1,81 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Chair</title>
+    <link rel="stylesheet" href="chair.css">
+</head>
+<body>
+    <div class="one">
+        <h1>🛒Myshop</h1>
+    </div>
+    <div class="two">
+        <img src="images/Chair.jpg" alt="no image">
+        <h1>Cello</h1>
+        <p>Cello Comfort Sit Chair with Arm Rest, Rosewood | 100% Polypropylene Stackable | 
+           Strong & Durable | Easy to Clean | for Living/Bed Room, Kitchen, Office Room, Outdoor | 3 Years Warranty</p>
+        <h2>&#8377;2000</h2>
+        <h2 id="stockDisplay"></h2>
+        <button onclick="addToCart()">Add to cart</button>
+        <button onclick="buyNow()">Buy now</button>
+    </div>
+
+<script>
+  // Initialize stock if not set
+  if (!localStorage.getItem("stock")) {
+    localStorage.setItem("stock", JSON.stringify({ chair: 10 }));
+  }
+
+  function updateStockDisplay() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    document.getElementById("stockDisplay").textContent = "Available stock: " + stock.chair;
+  }
+  updateStockDisplay();
+
+  function addToCart() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.chair <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 1,
+      name: "Cello Chair",
+      price: 2000,
+      quantity: 1,
+      image: "images/Chair.jpg"
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      alert("This product is already added to the cart!");
+    } else {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+  }
+
+  function buyNow() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.chair <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 1,
+      name: "Cello Chair",
+      price: 2000,
+      quantity: 1,
+      image: "images/Chair.jpg"
+    };
+
+    localStorage.setItem("cart", JSON.stringify([product]));
+    window.location.href = "payment.html";
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>Refrigerator</title>
+        <link rel="stylesheet" href="refrigerator.css">
+    </head>
+    <body>
+         <div class="one">
+           <h1>🛒Myshop</h1>
+        </div>
+        <div class="two">
+           <img src="images/Refrigerator.jpg" alt="no image">
+           <h1>Haier</h1>
+           <p>Haier 240L 2 Star Frost Free Top Mount 
+            Double Door Refrigerator|Cool Pad|200% Faster Ice Making in 49 Minutes (HEF-252EGS-P, Moon Silver)</p>
+            <h2>&#8377;30000</h2>
+            <h2 id="stockDisplay"></h2>
+            <button onclick="addToCart()">Add to cart</button>
+            <button onclick="buyNow()">Buy now</button>
+        </div>
+        <script>
+       // Ensure stock keys exist
+  function ensureStockKeys() {
+    let defaults = {
+      chair: 10,
+      oppo: 10,
+      vivo: 10,
+      samsung: 10,
+      fan: 10,
+      moto: 10,
+      hp:10,
+      refrigerator:10 
+    };
+
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    for (let key in defaults) {
+      if (stock[key] === undefined) stock[key] = defaults[key];
+    }
+    localStorage.setItem("stock", JSON.stringify(stock));
+  }
+
+  // Initialize once
+  ensureStockKeys();
+
+  // ✅ Update stock display safely
+  function updateStockDisplay() {
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    let value = stock.refrigerator !== undefined ? stock.refrigerator : 0;
+    document.getElementById("stockDisplay").textContent = "Available stock: " + value;
+  }
+  updateStockDisplay();
+
+  // ✅ Add to cart
+  function addToCart() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.refrigerator <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 7,
+      name: "refrigerator",
+      price: 30000,
+      quantity: 1,
+      image: "images/Refrigerator.jpg"
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      alert("This product is already added to the cart!");
+    } else {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+  }
+
+  // ✅ Buy now
+  function buyNow() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.refrigerator <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 7,
+      name: "refrigerator",
+      price: 30000,
+      quantity: 1,
+      image:"images/Refrigerator.jpg"
+    };
+
+    localStorage.setItem("cart", JSON.stringify([product]));
+    window.location.href = "payment.html";
+  }
+</script>
+    </body>
+</html>

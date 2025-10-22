@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <title>home1</title>
+  <link rel="stylesheet" href="home1.css">
+</head>
+<body>
+  <div class="one">
+    <h1>🛒Myshop</h1>
+    <input type="text" id="searchBox" placeholder="Search">
+  </div>
+
+  <div class="ten"><h1>Mobiles</h1></div>
+
+  <div class="product two">
+    <img src="images/Samsung mobile.jpg" alt="no image">
+    <h1>Samsung</h1>
+    <a href="samsung.html"><button>View</button></a>
+  </div>
+
+  <div class="product three">
+    <img src="images/Vivo mobile.jpg" alt="no image">
+    <h1>Vivo</h1>
+    <a href="vivo.html"><button>View</button></a>
+  </div>
+
+  <div class="product four">
+    <img src="images/Oppo mobile.jpg" alt="no image">
+    <h1>Oppo</h1>
+    <a href="oppo.html"><button>View</button></a>
+  </div>
+
+  <div class="product five">
+    <img src="images/Moto mobile.jpg" alt="no image">
+    <h1>Moto</h1>
+    <a href="moto.html"><button>View</button></a>
+  </div>
+
+  <div class="eleven"><h1>Laptops</h1></div>
+
+  <div class="product six">
+    <img src="images/hp laptop.jpg" alt="no image">
+    <h1>HP</h1>
+    <a href="hp.html"><button>View</button></a>
+  </div>
+
+  <div class="product seven">
+    <img src="images/Lenovo laptop.jpg" alt="no image">
+    <h1>Lenovo</h1>
+    <a href="lenovo.html"><button>View</button></a>
+  </div>
+
+  <div class="product eight">
+    <img src="images/Dell laptop.jpg" alt="no image">
+    <h1>Dell</h1>
+    <a href="dell.html"><button>View</button></a>
+  </div>
+
+  <div class="product nine">
+    <img src="images/Acer laptop.jpg" alt="no image">
+    <h1>Acer</h1>
+    <a href="acer.html"><button>View</button></a>
+  </div>
+
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const products = document.querySelectorAll(".product");
+
+    searchBox.addEventListener("keyup", function () {
+      const term = searchBox.value.toLowerCase();
+      products.forEach(p => {
+        const name = p.querySelector("h1").innerText.toLowerCase();
+        p.style.display = name.includes(term) ? "inline-block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

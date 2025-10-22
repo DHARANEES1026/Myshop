@@ -1,0 +1,148 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <title>Payment</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+  <h1>🛒Myshop - Payment</h1>
+  
+  <div id="userDetails"></div>
+
+  <h2>Order Summary</h2>
+  <div id="orderSummary"></div>
+
+  <h2>Payment Method</h2>
+  <form id="paymentForm">
+    <label><input type="radio" name="payment" value="Credit Card" required> Credit Card</label><br>
+    <label><input type="radio" name="payment" value="Debit Card"> Debit Card</label><br>
+    <label><input type="radio" name="payment" value="UPI"> UPI</label><br>
+    <label><input type="radio" name="payment" value="Cash on Delivery"> Cash on Delivery</label><br><br>
+    <button type="submit">Confirm Order</button>
+  </form>
+
+<script>
+  // ✅ Load User Details
+  let user = JSON.parse(localStorage.getItem("user"));
+  if (user) {
+    document.getElementById("userDetails").innerHTML = `
+      <h2>User Details</h2>
+      <p><b>Name:</b> ${user.name}</p>
+      <p><b>Address:</b> ${user.address}</p>
+    `;
+  } else {
+    document.getElementById("userDetails").innerHTML = "<p>Please login/register to continue.</p>";
+  }
+
+  // ✅ Load Cart and Render
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function renderCart() {
+    if (cart.length > 0) {
+      let orderHTML = "";
+      let totalPrice = 0;
+
+      cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        totalPrice += itemTotal;
+
+        orderHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" width="80">
+            <div>
+              <p><b>${item.name}</b></p>
+              <p>Price: ₹<span id="price-${index}">${itemTotal}</span></p>
+              <label>Quantity: 
+                <input type="number" id="qty-${index}" value="${item.quantity}" min="1" max="10">
+              </label>
+            </div>
+          </div><hr>
+        `;
+      });
+
+      orderHTML += `<h3>Total: ₹<span id="totalPrice">${totalPrice}</span></h3>`;
+      document.getElementById("orderSummary").innerHTML = orderHTML;
+
+      // ✅ Quantity input handler
+      cart.forEach((item, index) => {
+        let qtyInput = document.getElementById(`qty-${index}`);
+        qtyInput.addEventListener("input", function () {
+          let qty = parseInt(qtyInput.value) || 1;
+          if (qty < 1) qty = 1;
+          if (qty > 10) qty = 10;
+          qtyInput.value = qty;
+          item.quantity = qty;
+          localStorage.setItem("cart", JSON.stringify(cart));
+          renderCart(); // Refresh view
+        });
+      });
+    } else {
+      document.getElementById("orderSummary").innerHTML = "<p>No items in your cart.</p>";
+    }
+  }
+
+  renderCart();
+
+  // ✅ Confirm Order
+  document.getElementById("paymentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let method = document.querySelector('input[name="payment"]:checked').value;
+
+    if (cart.length === 0) {
+      alert("Cart is empty.");
+      return;
+    }
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    let newOrder = {
+      id: Date.now(),
+      products: cart,
+      paymentMethod: method,
+      status: "Pending Delivery",
+      date: new Date().toLocaleString()
+    };
+
+    orders.push(newOrder);
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    // ✅ Decrease stock for all products
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    cart.forEach(item => {
+      let key = getStockKey(item.name);
+      if (key && stock[key] !== undefined) {
+        stock[key] = Math.max(0, stock[key] - item.quantity);
+      }
+    });
+    localStorage.setItem("stock", JSON.stringify(stock));
+
+    alert("Order placed successfully! Payment Method: " + method);
+    localStorage.removeItem("cart");
+    window.location.href = "orders.html";
+  });
+
+  // ✅ Map product name → stock key
+  function getStockKey(name) {
+    name = name.toLowerCase();
+    if (name.includes("chair")) return "chair";
+    if (name.includes("oppo")) return "oppo";
+    if (name.includes("vivo")) return "vivo";
+    if (name.includes("samsung")) return "samsung";
+    if (name.includes("fan")) return "fan";
+    if (name.includes("moto")) return "moto";
+    if (name.includes("hp")) return "hp";
+    if (name.includes("washing")) return "washing";
+    if (name.includes("stove")) return "stove";
+    if (name.includes("sofa")) return "sofa";
+    if (name.includes("refrigerator")) return "refrigerator";
+    if (name.includes("lenovo")) return "lenovo";
+    if (name.includes("fan")) return "fan";
+    if (name.includes("dining")) return "dining";
+    if (name.includes("dell")) return "dell";
+    if (name.includes("acer")) return "acer";
+    if (name.includes("ac")) return "ac";
+    return null;
+  }
+</script>
+</body>
+</html>

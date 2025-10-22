@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Your Orders</title>
+  <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+  <h1>🛒Myshop - Order History</h1>
+  <div id="ordersContainer"></div>
+
+<script>
+  function renderOrders() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let container = document.getElementById("ordersContainer");
+
+    if (orders.length === 0) {
+      container.innerHTML = "<p>No orders found.</p>";
+      return;
+    }
+
+    let html = "";
+    orders.forEach((order, index) => {
+      html += `
+        <div class="order-card">
+          <h3>Order ID: ${order.id}</h3>
+          <p><b>Date:</b> ${order.date}</p>
+          <p><b>Payment Method:</b> ${order.paymentMethod}</p>
+          <p><b>Status:</b> ${order.status}</p>
+          <h4>Products:</h4>
+          <ul>
+            ${order.products.map(p => `
+              <li>
+                <img src="${p.image}" width="50">
+                ${p.name} - Qty: ${p.quantity} - ₹${p.price * p.quantity}
+              </li>
+            `).join("")}
+          </ul>
+          ${order.status !== "Cancelled" ? 
+            `<button onclick="cancelOrder(${index})" style="background:red; color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer;">Cancel Order</button>` 
+            : `<p style="color:red; font-weight:bold;">Order Cancelled</p>`}
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  // ✅ Cancel Order + Restore stock
+  function cancelOrder(index) {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    if (!orders[index]) return;
+
+    orders[index].status = "Cancelled";
+
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    orders[index].products.forEach(item => {
+      let key = getStockKey(item.name);
+      if (key && stock[key] !== undefined) {
+        stock[key] = Math.min(10, stock[key] + item.quantity);
+      }
+    });
+
+    localStorage.setItem("stock", JSON.stringify(stock));
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order has been cancelled.");
+    renderOrders();
+  }
+
+  // ✅ Map product name → stock key
+  function getStockKey(name) {
+    name = name.toLowerCase();
+    if (name.includes("chair")) return "chair";
+    if (name.includes("oppo")) return "oppo";
+    if (name.includes("vivo")) return "vivo";
+    if (name.includes("samsung")) return "samsung";
+    if (name.includes("fan")) return "fan";
+    if (name.includes("moto")) return "moto";
+    if (name.includes("hp")) return "hp";
+    if (name.includes("washing")) return "washing";
+    if (name.includes("stove")) return "stove";
+    if (name.includes("sofa")) return "sofa";
+    if (name.includes("refrigerator")) return "refrigerator";
+    if (name.includes("lenovo")) return "lenovo";
+    if (name.includes("fan")) return "fan";
+    if (name.includes("dining")) return "dining";
+    if (name.includes("dell")) return "dell";
+    if (name.includes("acer")) return "acer";
+    if (name.includes("ac")) return "ac";
+    return null;
+  }
+
+  renderOrders();
+</script>
+</body>
+</html>

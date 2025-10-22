@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>home</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+        .results {
+            margin: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 220px;
+        }
+        .product img {
+            width: 180px;
+            height: 150px;
+        }
+        .product button{
+            background-color:red;
+            color:white;
+            border:none;
+            height:30px;
+            width:100px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="homepage">
+        <div class="one">
+            <h1>🛒Myshop</h1>
+            <span id="welcomeUser" style="color:white; margin-left:20px; font-size:20px;"></span>
+            <input type="text" placeholder="Search" class="search" id="searchBox">
+            <nav id="navLinks">
+                <a href="cart.html"><button>Carts</button></a>
+                <a href="register.html"><button>Register</button></a>
+                <a href="login.html"><button>Login</button></a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Default Sections -->
+    <div class="two" id="electronicsSection">
+        <img src="images/electronics.jpg" alt="no image">
+        <h1>Laptops & mobiles</h1>
+        <a href="home1.html"><center><button>View</button></center></a>
+    </div>
+    <div class="three" id="appliancesSection">
+        <img src="images/home appliances.jpg" alt="no image">
+        <h1>Home appliances</h1>
+        <a href="home2.html"><center><button>View</button></center></a>
+    </div>
+
+    <!-- Search Results Section -->
+    <div id="results" class="results hidden"></div>
+
+    <script>
+  // Products from home1.html
+  const products1 = [
+      { name: "Samsung mobile", img: "images/Samsung mobile.jpg", link: "samsung.html" },
+      { name: "Vivo mobile", img: "images/Vivo mobile.jpg", link: "vivo.html" },
+      { name: "Oppo mobile", img: "images/Oppo mobile.jpg", link: "oppo.html" },
+      { name: "Moto mobile", img: "images/Moto mobile.jpg", link: "moto.html" },
+      { name: "HP laptop", img: "images/hp laptop.jpg", link: "hp.html" },
+      { name: "Lenovo laptop", img: "images/Lenovo laptop.jpg", link: "lenovo.html" },
+      { name: "Dell laptop", img: "images/Dell laptop.jpg", link: "dell.html" },
+      { name: "Acer laptop", img: "images/Acer laptop.jpg", link: "acer.html" }
+  ];
+
+  // Products from home2.html
+  const products2 = [
+      { name: "Sofa", img: "images/Sofa.jpg", link: "sofa.html" },
+      { name: "Washing machine", img: "images/Washing machine.jpg", link: "washing.html" },
+      { name: "Fan", img: "images/Fan.jpg", link: "fan.html" },
+      { name: "Dining table", img: "images/Dining table.jpg", link: "dining.html" },
+      { name: "Refrigerator", img: "images/Refrigerator.jpg", link: "refrigerator.html" },
+      { name: "Gas stove", img: "images/Gas stove.jpg", link: "stove.html" },
+      { name: "Chair", img: "images/Chair.jpg", link: "chair.html" },
+      { name: "Air conditioner", img: "images/Air conditioner.jpg", link: "ac.html" },
+  ];
+
+  const allProducts = [...products1, ...products2];
+  const searchBox = document.getElementById("searchBox");
+  const resultsDiv = document.getElementById("results");
+  const electronicsDiv = document.getElementById("electronicsSection");
+  const appliancesDiv = document.getElementById("appliancesSection");
+
+  // ✅ Search function
+  searchBox.addEventListener("keyup", () => {
+      const query = searchBox.value.toLowerCase();
+      resultsDiv.innerHTML = "";
+
+      if (query.length > 0) {
+          // Hide default sections
+          electronicsDiv.classList.add("hidden");
+          appliancesDiv.classList.add("hidden");
+          resultsDiv.classList.remove("hidden");
+
+          // Filter products
+          const filtered = allProducts.filter(p => p.name.toLowerCase().includes(query));
+
+          if (filtered.length > 0) {
+              filtered.forEach(p => {
+                  resultsDiv.innerHTML += `
+                      <div class="product">
+                          <img src="${p.img}" alt="${p.name}">
+                          <h3>${p.name}</h3>
+                          <a href="${p.link}"><button>View</button></a>
+                      </div>
+                  `;
+              });
+          } else {
+              resultsDiv.innerHTML = "<p>No products found.</p>";
+          }
+      } else {
+          // Show default sections again
+          electronicsDiv.classList.remove("hidden");
+          appliancesDiv.classList.remove("hidden");
+          resultsDiv.classList.add("hidden");
+      }
+  });
+
+  // ✅ Show logged-in user info
+  window.onload = function () {
+      const loggedUser = JSON.parse(localStorage.getItem("user")); // full object from register/login
+      const welcomeSpan = document.getElementById("welcomeUser");
+      const navLinks = document.getElementById("navLinks");
+
+      if (loggedUser) {
+          welcomeSpan.textContent = "Welcome, " + loggedUser.name;
+
+          // Replace Register & Login with Logout
+          navLinks.innerHTML = `
+              <a href="orders.html"><button>Your Orders</button></a>
+              <a href="cart.html"><button>Carts</button></a>
+              <button id="logoutBtn">Logout</button>
+
+          `;
+
+          // Logout logic
+          document.getElementById("logoutBtn").addEventListener("click", function () {
+              localStorage.removeItem("user"); // clear user session
+              alert("You have been logged out.");
+              window.location.href = "login.html";
+          });
+      }
+  };
+
+    </script>
+</body>
+</html>

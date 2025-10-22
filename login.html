@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <h1>🛒Myshop</h1>
+    <div class="one">
+        <div class="two">
+          <form id="loginForm">
+            <input type="text" placeholder="Email" required> <br>
+            <input type="password" placeholder="password" required> <br>
+            <button type="submit">Login</button> 
+          </form>
+        </div>
+    </div>
+
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        
+        let email = document.querySelector("input[placeholder='Email']").value;
+        let password = document.querySelector("input[placeholder='password']").value;
+
+        let user = JSON.parse(localStorage.getItem("user"));
+
+        if (user && user.email === email && user.password === password) {
+          alert("Login successful! Welcome " + user.name);
+          window.location.href = "home.html"; // change to your homepage
+        } else {
+          alert("Invalid login. Please register first.");
+        }
+      });
+    </script>
+</body>
+</html>

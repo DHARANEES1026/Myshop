@@ -1,0 +1,79 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Oppo</title>
+    <link rel="stylesheet" href="oppo.css">
+</head>
+<body>
+    <div class="one">
+        <h1>🛒Myshop</h1>
+    </div>
+    <div class="two">
+        <img src="images/Oppo mobile.jpg" alt="no image">
+        <h1>Oppo A5 5G</h1>
+        <p>OPPO A5 5G (White, 6GB RAM, 128GB Storage) | No Cost EMI | Additional Exchange Offers</p>
+        <h2>&#8377;20000</h2>
+        <h2 id="stockDisplay"></h2>
+        <button onclick="addToCart()">Add to cart</button>
+        <button onclick="buyNow()">Buy now</button>
+    </div>
+
+<script>
+  if (!localStorage.getItem("stock")) {
+    localStorage.setItem("stock", JSON.stringify({ chair: 10, oppo: 10, vivo: 10, samsung: 10,moto:10 }));
+  }
+
+  function updateStockDisplay() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    document.getElementById("stockDisplay").textContent = "Available stock: " + stock.oppo;
+  }
+  updateStockDisplay();
+
+  function addToCart() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.oppo <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 8,
+      name: "Oppo A5 5G",
+      price: 20000,
+      quantity: 1,
+      image: "images/Oppo mobile.jpg"
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      alert("This product is already added to the cart!");
+    } else {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+  }
+
+  function buyNow() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.oppo <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 8,
+      name: "Oppo A5 5G",
+      price: 20000,
+      quantity: 1,
+      image: "images/Oppo mobile.jpg"
+    };
+
+    localStorage.setItem("cart", JSON.stringify([product]));
+    window.location.href = "payment.html";
+  }
+</script>
+</body>
+</html>

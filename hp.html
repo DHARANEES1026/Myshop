@@ -1,0 +1,101 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <title>HP</title>
+        <link rel="stylesheet" href="hp.css">
+    </head>
+    <body>
+         <div class="one">
+           <h1>🛒Myshop</h1>
+        </div>
+        <div class="two">
+           <img src="images/hp laptop.jpg" alt="no image">
+           <h1>HP 15</h1>
+           <p>HP 15, 13th Gen Intel Core i3-1315U Laptop (8GB DDR4, 512GB SSD) Anti-Glare, Micro-Edge, 15.6"/39.6cm, 
+            FHD, Win 11, MSO 21, Silver, 1.59kg, Intel UHD Graphics, 1080p FHD Camera, 15-fd0006TU/fd0186tu</p>
+            <h2>&#8377;50000</h2>
+            <h2 id="stockDisplay"></h2>
+            <button onclick="addToCart()">Add to cart</button>
+            <button onclick="buyNow()">Buy now</button>
+        </div>
+        <script>
+     // Ensure stock keys exist
+  function ensureStockKeys() {
+    let defaults = {
+      chair: 10,
+      oppo: 10,
+      vivo: 10,
+      samsung: 10,
+      fan: 10,
+      moto: 10,
+      hp:10 
+    };
+
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    for (let key in defaults) {
+      if (stock[key] === undefined) stock[key] = defaults[key];
+    }
+    localStorage.setItem("stock", JSON.stringify(stock));
+  }
+
+  // Initialize once
+  ensureStockKeys();
+
+  // ✅ Update stock display safely
+  function updateStockDisplay() {
+    let stock = JSON.parse(localStorage.getItem("stock")) || {};
+    let value = stock.hp !== undefined ? stock.hp : 0;
+    document.getElementById("stockDisplay").textContent = "Available stock: " + value;
+  }
+  updateStockDisplay();
+
+  // ✅ Add to cart
+  function addToCart() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.hp <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 11,
+      name: "Hp",
+      price: 50000,
+      quantity: 1,
+      image: "images/hp laptop.jpg"
+    };
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      alert("This product is already added to the cart!");
+    } else {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Product added to cart!");
+    }
+  }
+
+  // ✅ Buy now
+  function buyNow() {
+    let stock = JSON.parse(localStorage.getItem("stock"));
+    if (stock.hp <= 0) {
+      alert("Out of stock!");
+      return;
+    }
+
+    let product = {
+      id: 11,
+      name: "hp",
+      price: 50000,
+      quantity: 1,
+      image:"images/hp laptop.jpg"
+    };
+
+    localStorage.setItem("cart", JSON.stringify([product]));
+    window.location.href = "payment.html";
+  }
+</script>
+    </body>
+</html>
